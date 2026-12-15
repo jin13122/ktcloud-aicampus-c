@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kt cloud AI CAMPUS | AI 데이터센터 인프라 엔지니어 양성과정</title>
+  <title>kt cloud AI CAMPUS | AI 데이터센터 인프라 엔지니어 양성과정 [2회차]</title>
   <meta name="description" content="서버 하드웨어, InfiniBand 초고속 네트워크, GPU 가상화 클러스터링부터 kt cloud DBO(설계·구축·운영) 노하우까지 직접 완성하는 6개월 960시간 오프라인 과정" />
-  <meta property="og:title" content="kt cloud AI CAMPUS | AI 데이터센터 인프라 엔지니어 양성과정" />
-  <meta property="og:description" content="서버 하드웨어, InfiniBand 초고속 네트워크, GPU 가상화 클러스터링부터 kt cloud DBO 노하우까지 6개월 960시간 오프라인 전액 국비지원 과정" />
-  
+  <meta property="og:title" content="kt cloud AI CAMPUS | AI 데이터센터 인프라 엔지니어 양성과정 [2회차]" />
+  <meta property="og:description" content="서버 하드웨어, InfiniBand 초고속 네트워크, GPU 가상화 클러스터링부터 kt cloud DBO(설계·구축·운영) 노하우까지 직접 완성하는 6개월 960시간 오프라인 과정" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard Font -->
@@ -18,28 +18,29 @@
   <style>
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 5rem;
+      scroll-padding-top: 4.5rem;
     }
     body {
       font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-      background-color: #060a14;
-      color: #f1f5f9;
+      background-color: #f8fafc;
+      color: #0f172a;
       overflow-x: hidden;
+      word-break: keep-all;
     }
-    .glow-cyan {
-      box-shadow: 0 0 50px -10px rgba(6, 182, 212, 0.25);
+    .hero-bg {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(14, 165, 233, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(37, 99, 235, 0.08), transparent 45%),
+        linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     }
-    .glow-blue {
-      box-shadow: 0 0 50px -10px rgba(59, 130, 246, 0.25);
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), 0 2px 6px -1px rgba(15, 23, 42, 0.02);
     }
-    .bg-grid-pattern {
-      background-image: radial-gradient(rgba(14, 165, 233, 0.12) 1px, transparent 1px);
-      background-size: 32px 32px;
-    }
-    /* Scroll Animation (Fade & float gracefully on scroll up/down) */
+
+    /* 양방향 스크롤 애니메이션 (스크롤 올리고 내릴 때마다 작동) */
     .scroll-animate {
       opacity: 0;
-      transform: translateY(28px);
+      transform: translateY(32px);
       transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
       will-change: opacity, transform;
     }
@@ -47,44 +48,90 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* 마우스 오버 & 클릭 시 살짝 커지는 인터랙션 효과 */
+    .hover-scale {
+      position: relative;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease, border-color 0.25s ease, background-color 0.25s ease;
+      will-change: transform;
+      cursor: pointer;
+    }
+    .hover-scale:hover {
+      transform: translateY(-3px) scale(1.025);
+      box-shadow: 0 16px 32px -6px rgba(2, 132, 199, 0.14), 0 6px 12px -3px rgba(15, 23, 42, 0.06);
+      border-color: rgba(14, 165, 233, 0.55);
+      z-index: 10;
+    }
+    .hover-scale:active {
+      transform: translateY(-1px) scale(1.03);
+    }
+    .hover-scale.active-scale {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 18px 36px -6px rgba(2, 132, 199, 0.18), 0 6px 14px -3px rgba(15, 23, 42, 0.08);
+      border-color: rgba(2, 132, 199, 0.75);
+      z-index: 10;
+    }
+
+    /* 로고의 흰색(kt) 영역만 어두운 검정(#0f172a)으로 변환하는 필터 */
+    .kt-logo-dark {
+      filter: url(#kt-white-to-black);
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-cyan-500 selection:text-black">
+<body class="min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
+
+  <!-- SVG Filter: 로고에서 흰색(kt) 픽셀만 검정색(#0f172a)으로 변환하고 빨강/파랑 색상은 유지 -->
+  <svg width="0" height="0" class="absolute pointer-events-none" aria-hidden="true">
+    <defs>
+      <filter id="kt-white-to-black" color-interpolation-filters="sRGB">
+        <feComponentTransfer in="SourceGraphic" result="fullAlphaSource">
+          <feFuncA type="table" tableValues="1 1" />
+        </feComponentTransfer>
+        <feColorMatrix in="SourceGraphic" type="matrix"
+          values="0 0 0 0 0.06
+                  0 0 0 0 0.09
+                  0 0 0 0 0.16
+                  5 5 5 0 -13" result="whiteMask" />
+        <feComposite in="whiteMask" in2="fullAlphaSource" operator="over" result="mergedRGB" />
+        <feComposite in="mergedRGB" in2="SourceAlpha" operator="in" />
+      </filter>
+    </defs>
+  </svg>
 
   <!-- ================= TOP NAVIGATION ================= -->
-  <header class="fixed top-0 left-0 right-0 z-50 bg-[#060a14]/90 backdrop-blur-md border-b border-slate-800/80 transition-all">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16">
         
-        <!-- Logo -->
-        <a href="#overview" class="flex items-center">
-          <span class="text-xl sm:text-2xl font-black tracking-tight text-white flex items-center whitespace-nowrap">
-            kt&nbsp;cloud&nbsp;<span class="text-cyan-400">AI&nbsp;CAMPUS</span>
-          </span>
+        <!-- Brand Logo -->
+        <a href="#overview" class="flex items-center hover-scale rounded-lg py-1">
+          <img
+            src="https://postfiles.pstatic.net/MjAyNjExMTNfMTc3/MDAxNzk0NTM5OTkzNDcy.XsNypfn_069pEPY42EAO_g2cdim0AxB1KQ79y-uoNgUg.YWMV42mxODHdwXgpfIA7hUbHIGGi24l_yimcIhll1F0g.PNG/kt%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C_%EB%A1%9C%EA%B3%A0.png?type=w773"
+            alt="kt cloud 로고"
+            referrerpolicy="no-referrer"
+            class="h-7 sm:h-8 w-auto object-contain kt-logo-dark"
+          />
         </a>
 
-        <!-- Desktop Navigation Links -->
-        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
-          <a href="#overview" class="hover:text-cyan-400 transition-colors">과정개요</a>
-          <a href="#headlines" class="hover:text-cyan-400 transition-colors">언론보도</a>
-          <a href="#trend" class="hover:text-cyan-400 transition-colors">산업트렌드</a>
-          <a href="#curriculum" class="hover:text-cyan-400 transition-colors">커리큘럼</a>
-          <a href="#capstone" class="hover:text-cyan-400 transition-colors">캡스톤프로젝트</a>
-          <a href="#career" class="hover:text-cyan-400 transition-colors">취업지원</a>
-          <a href="#benefits" class="hover:text-cyan-400 transition-colors">수강혜택</a>
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+          <a href="#trend" class="hover:text-sky-600 transition-transform hover:scale-105">핵심트렌드</a>
+          <a href="#curriculum" class="hover:text-sky-600 transition-transform hover:scale-105">커리큘럼</a>
+          <a href="#capstone" class="hover:text-sky-600 transition-transform hover:scale-105">프로젝트</a>
+          <a href="#benefits" class="hover:text-sky-600 transition-transform hover:scale-105">교육생 혜택</a>
+          <a href="#faq" class="hover:text-sky-600 transition-transform hover:scale-105">지원안내</a>
         </nav>
 
-        <!-- Right CTA Button -->
-        <div class="flex items-center gap-3">
-          <a
-            href="https://naver.me/5HyBaBLa"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-5 py-2.5 rounded-lg bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs sm:text-sm transition-all duration-200 shadow-md shadow-cyan-400/20 hover:shadow-cyan-400/40"
-          >
-            지금 지원하기
-          </a>
-        </div>
+        <!-- CTA -->
+        <a
+          href="https://naver.me/5HyBaBLa"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover-scale inline-flex items-center gap-1 px-4 py-2 rounded-lg bg-slate-900 hover:bg-sky-600 text-white font-bold text-xs sm:text-sm transition-colors shadow-sm"
+        >
+          <span>교육신청하기</span>
+          <span class="text-xs">↗</span>
+        </a>
 
       </div>
     </div>
@@ -94,1069 +141,888 @@
   <main class="flex-1">
 
     <!-- ================= HERO SECTION ================= -->
-    <section id="overview" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-grid-pattern scroll-mt-20">
-      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-tr from-cyan-500/15 via-blue-600/20 to-indigo-600/10 blur-[130px] rounded-full pointer-events-none"></div>
-      <div class="absolute top-16 right-5 w-80 h-80 bg-cyan-500/10 blur-[100px] rounded-full pointer-events-none"></div>
-      <div class="absolute bottom-10 left-5 w-80 h-80 bg-blue-600/10 blur-[110px] rounded-full pointer-events-none"></div>
-
-      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="overview" class="hero-bg pt-28 pb-16 sm:pt-36 sm:pb-20 border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
         
-        <!-- Top Badges (Centered) -->
-        <div class="flex flex-wrap items-center justify-center gap-2.5 mb-8 scroll-animate">
-          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-950/80 border border-cyan-500/40 text-cyan-300 text-xs font-semibold tracking-wide">
-            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
-            고용노동부 K-Digital Training
+        <!-- Badges -->
+        <div class="flex flex-wrap items-center gap-2 mb-7 scroll-animate">
+          <span class="hover-scale inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-ping"></span>
+            수강료 전액 국비지원 (자비부담금 0원)
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blue-950/70 border border-blue-500/40 text-blue-300 text-xs font-semibold tracking-wide">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-blue-400"></i>
-            100% 전액 국비지원 (자비부담금 0원)
+          <span class="hover-scale inline-flex items-center gap-1 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-bold">
+            K-Digital Training
           </span>
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 text-xs font-semibold">
-            <i data-lucide="award" class="w-3.5 h-3.5 text-amber-400"></i>
-            kt cloud 채용 우대 혜택 과정
+          <span class="hover-scale inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+            ★ kt cloud 채용 우대 혜택
           </span>
         </div>
 
-        <!-- Main Titles (Centered) -->
-        <div class="max-w-4xl mx-auto text-center mb-12 scroll-animate">
-          <div class="inline-flex items-center justify-center gap-2 text-cyan-400 text-sm md:text-base font-bold tracking-widest uppercase mb-3">
-            <i data-lucide="sparkles" class="w-4 h-4 text-cyan-400"></i>
-            kt cloud AI CAMPUS
-          </div>
-          
-          <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.18] mb-6">
-            AI 데이터센터 인프라<br class="hidden sm:inline" />
-            <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
-              엔지니어 양성과정
+        <!-- Main Headline -->
+        <div class="scroll-animate">
+          <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-[1.65] sm:leading-[1.7] mb-7">
+            <span class="flex flex-wrap items-center gap-2.5 sm:gap-3.5 text-slate-800 mb-3.5 sm:mb-6">
+              <img
+                src="https://postfiles.pstatic.net/MjAyNjExMTNfMTc3/MDAxNzk0NTM5OTkzNDcy.XsNypfn_069pEPY42EAO_g2cdim0AxB1KQ79y-uoNgUg.YWMV42mxODHdwXgpfIA7hUbHIGGi24l_yimcIhll1F0g.PNG/kt%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C_%EB%A1%9C%EA%B3%A0.png?type=w773"
+                alt="kt cloud"
+                referrerpolicy="no-referrer"
+                class="h-[1.05em] w-auto object-contain kt-logo-dark -translate-y-[0.03em]"
+              />
+              <span>AI CAMPUS</span>
+            </span>
+            <span class="block">
+              <span class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                AI 데이터센터 인프라 엔지니어
+              </span> 양성과정 [2회차]
             </span>
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg lg:text-xl leading-relaxed font-normal max-w-3xl mx-auto">
-            서버 하드웨어, InfiniBand 초고속 네트워크, GPU 가상화 클러스터링부터<br class="hidden md:inline" />
-            <strong class="text-white font-semibold underline decoration-cyan-500/40 decoration-2 underline-offset-4">
-              kt cloud DBO(설계·구축·운영)
-            </strong> 노하우까지 직접 완성하는 6개월 960시간 오프라인 과정
+          <!-- Official Description -->
+          <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl mb-9">
+            서버 하드웨어, InfiniBand 초고속 네트워크, GPU 가상화 클러스터링부터<br class="hidden sm:inline" />
+            <strong class="text-slate-900 font-bold">kt cloud DBO(설계·구축·운영) 노하우</strong>까지 직접 완성하는 6개월 960시간 오프라인 과정
           </p>
         </div>
 
-        <!-- Key Course Facts Cards (5-grid) -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-12 scroll-animate">
-          
-          <!-- Fact 1: 교육기간 -->
-          <div class="bg-[#0b132b]/85 backdrop-blur-sm border border-slate-800 hover:border-cyan-500/40 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-lg shadow-black/30">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 font-medium mb-1">
-                <span>교육기간</span>
-                <i data-lucide="calendar" class="w-4 h-4 text-cyan-400/80"></i>
-              </div>
-              <div class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors tracking-tight">
-                26.12.29 ~ 27.06.30
-              </div>
-            </div>
-            <div class="text-xs text-cyan-400/90 mt-3 font-semibold">
-              총 6개월 (960시간)
-            </div>
-          </div>
-
-          <!-- Fact 2: 교육시간 -->
-          <div class="bg-[#0b132b]/85 backdrop-blur-sm border border-slate-800 hover:border-cyan-500/40 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-lg shadow-black/30">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 font-medium mb-1">
-                <span>교육시간</span>
-                <i data-lucide="clock" class="w-4 h-4 text-blue-400/80"></i>
-              </div>
-              <div class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors tracking-tight">
-                평일 09:30~18:30
-              </div>
-            </div>
-            <div class="text-xs text-slate-400 mt-3 font-medium">
-              1일 8시간 (주 40시간)
-            </div>
-          </div>
-
-          <!-- Fact 3: 교육방법 -->
-          <div class="bg-[#0b132b]/85 backdrop-blur-sm border border-slate-800 hover:border-cyan-500/40 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-lg shadow-black/30">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 font-medium mb-1">
-                <span>교육방법</span>
-                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-400/80"></i>
-              </div>
-              <div class="text-lg font-bold text-cyan-400 group-hover:text-cyan-300 transition-colors tracking-tight">
-                100% 오프라인
-              </div>
-            </div>
-            <div class="text-xs text-slate-300 mt-3 font-medium">
-              대면 실습 전용 랩 운영
-            </div>
-          </div>
-
-          <!-- Fact 4: 자비부담금 -->
-          <div class="bg-[#0b132b]/85 backdrop-blur-sm border border-slate-800 hover:border-cyan-500/40 transition-all rounded-2xl p-5 flex flex-col justify-between group shadow-lg shadow-black/30">
-            <div>
-              <div class="text-xs text-slate-400 font-medium mb-1">
-                자비부담금
-              </div>
-              <div class="text-2xl font-extrabold text-cyan-400 tracking-tight">
-                0원
-              </div>
-            </div>
-            <div class="text-xs text-slate-400 mt-3 font-medium leading-tight">
-              17,424,000원 정부지원
-            </div>
-          </div>
-
-          <!-- Fact 5: 훈련장려금 -->
-          <div class="bg-[#0b132b]/85 backdrop-blur-sm border border-slate-800 hover:border-cyan-500/40 transition-all rounded-2xl p-5 flex flex-col justify-between group sm:col-span-2 lg:col-span-1 shadow-lg shadow-black/30">
-            <div>
-              <div class="text-xs text-slate-400 font-medium mb-1">
-                훈련장려금
-              </div>
-              <div class="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors tracking-tight">
-                매월 40만원 + α
-              </div>
-            </div>
-            <div class="text-[11px] text-emerald-400 mt-2 font-medium leading-tight">
-              국민취업지원제도 1유형 시 60만원 추가 지급
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Hero Actions (Centered) -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 scroll-animate">
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3.5 mb-12 scroll-animate">
           <a
             href="https://naver.me/5HyBaBLa"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-400 via-blue-500 to-indigo-600 text-black font-extrabold text-base hover:opacity-95 transition-all text-center shadow-xl shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:-translate-y-0.5"
+            class="hover-scale inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white font-extrabold text-sm sm:text-base shadow-lg shadow-sky-600/20"
           >
-            <span>지금 과정 지원하기 (선착순 마감)</span>
-            <i data-lucide="chevron-right" class="w-5 h-5 text-black"></i>
+            <span>교육신청하기</span>
+            <span>↗</span>
+          </a>
+          <a
+            href="#curriculum"
+            class="hover-scale inline-flex items-center justify-center gap-1.5 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm sm:text-base border border-slate-200 card-shadow"
+          >
+            <span>커리큘럼 살펴보기</span>
+            <span>↓</span>
           </a>
         </div>
 
-        <!-- Quick Trust badges below buttons (Centered) -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-y-2 gap-x-6 text-xs text-slate-400 scroll-animate">
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
-            <span>서류 전형 &amp; 심층 면접 선발</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
-            <span>국민내일배움카드 발급 시 0원 수강</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400"></i>
-            <span>kt cloud 공식 수료증 및 추천서 발급</span>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= KEY METRICS BAR ================= -->
-    <section class="border-y border-slate-800 bg-[#090f20]/90 py-8 relative scroll-animate">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <!-- Summary Info Grid (4 Cards) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 scroll-animate">
           
-          <div class="p-4">
-            <div class="text-3xl lg:text-4xl font-extrabold text-cyan-400 font-mono tracking-tight">960h</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-200 mt-1">총 6개월 집중 훈련</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">실무 중심 오프라인 전일제</div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl p-5 border border-slate-200/90 card-shadow flex flex-col justify-between">
+            <span class="text-xs font-bold text-slate-400 mb-1.5">교육기간 · 교육시간</span>
+            <strong class="text-base sm:text-lg font-extrabold text-slate-900">26년 12월 29일 ~ 27년 06월 30일</strong>
+            <span class="text-xs font-semibold text-sky-600 mt-1.5">총 960시간 (120일, 6개월) · 평일 09:30~18:30</span>
           </div>
 
-          <div class="p-4 border-l border-slate-800">
-            <div class="text-3xl lg:text-4xl font-extrabold text-blue-400 font-mono tracking-tight">316h</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-200 mt-1">실무 캡스톤 프로젝트</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">전체 훈련의 32.5% 투입</div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl p-5 border border-slate-200/90 card-shadow flex flex-col justify-between">
+            <span class="text-xs font-bold text-slate-400 mb-1.5">교육방법</span>
+            <strong class="text-base sm:text-lg font-extrabold text-slate-900">100% 오프라인</strong>
+            <span class="text-xs font-medium text-slate-500 mt-1.5">100% 대면 집체 훈련 (1일 8시간, 주 5일)</span>
           </div>
 
-          <div class="p-4 border-l border-slate-800">
-            <div class="text-3xl lg:text-4xl font-extrabold text-emerald-400 font-mono tracking-tight">0원</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-200 mt-1">교육비 자비부담금</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">17,424,000원 전액 국비지원</div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl p-5 border border-slate-200/90 card-shadow flex flex-col justify-between">
+            <span class="text-xs font-bold text-slate-400 mb-1.5">자비부담금</span>
+            <strong class="text-base sm:text-lg font-extrabold text-sky-600">0원</strong>
+            <span class="text-xs font-medium text-slate-500 mt-1.5">(17,424,000원 정부지원)</span>
           </div>
 
-          <div class="p-4 border-l border-slate-800">
-            <div class="text-3xl lg:text-4xl font-extrabold text-amber-400 font-mono tracking-tight">우대</div>
-            <div class="text-xs sm:text-sm font-semibold text-slate-200 mt-1">kt cloud 채용 가점</div>
-            <div class="text-[11px] text-slate-400 mt-0.5">우수 수료생 추천 및 혜택</div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl p-5 border border-slate-200/90 card-shadow flex flex-col justify-between">
+            <span class="text-xs font-bold text-slate-400 mb-1.5">훈련장려금</span>
+            <strong class="text-base sm:text-lg font-extrabold text-slate-900">매월 40만원 + α</strong>
+            <span class="text-xs font-medium text-slate-500 mt-1.5 leading-snug">국민취업지원제도 1유형 시<br />60만원 추가 지급</span>
           </div>
 
         </div>
+
       </div>
     </section>
 
-    <!-- ================= INDUSTRY HEADLINES (언론보도) ================= -->
-    <section id="headlines" class="py-24 relative bg-[#060a14] overflow-hidden scroll-mt-20">
-      <div class="absolute top-1/2 left-0 w-96 h-96 bg-cyan-600/10 blur-[130px] rounded-full pointer-events-none"></div>
-
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ================= WHY AIDC & HEADLINES ================= -->
+    <section id="trend" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
         
-        <!-- Section Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-16 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="newspaper" class="w-3.5 h-3.5 text-cyan-400"></i>
-            INDUSTRY HEADLINES
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            업계가 주목하는 인프라 대전환,<br class="hidden sm:inline" />
-            <span class="text-cyan-400">왜 지금 kt cloud인가?</span>
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            단순한 서버 관리를 넘어 6조 원 규모의 초대형 AIDC 구축과 첨단 자율운영 기술까지,<br class="hidden sm:inline" />
-            여러분이 실무에서 마주할 미래를 언론 보도로 확인하세요.
-          </p>
+        <div class="mb-10 scroll-animate">
+          <span class="text-xs font-extrabold tracking-widest text-sky-600 uppercase">INDUSTRY TREND</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">왜 AI 데이터센터 인프라여야 할까?</h2>
+          <p class="text-slate-500 text-sm sm:text-base mt-1.5">일반 웹 서비스를 넘어 대규모 연산과 LLM 분산 학습을 뒷받침하는 차세대 하드웨어·네트워크 엔지니어링 수요가 급증하고 있습니다.</p>
         </div>
 
-        <!-- 3 Headline Cards Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 scroll-animate">
+        <!-- 3 Compact Trend Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 scroll-animate">
           
-          <!-- Card 1: 한국경제 -->
-          <div class="bg-[#0b1224] border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4 pb-3 border-b border-slate-800/80">
-                <span class="font-bold text-slate-200 text-sm">한국경제</span>
-                <span class="font-mono text-slate-400">2026.09</span>
-              </div>
-              <div class="inline-block px-2.5 py-1 rounded-md bg-blue-950/80 text-blue-300 text-xs font-semibold mb-3 border border-blue-500/30">
-                6조 원 투자 · 1GW 공급
-              </div>
-              <h3 class="text-lg font-bold text-white leading-snug mb-4 group-hover:text-cyan-300 transition-colors">
-                KT, AI 데이터센터에 5년간 6조 투자⋯ 전국 20여 곳 AIDC 구축
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                2031년까지 전국에 1GW급 AIDC 인프라를 공급하며 수도권 거점 클러스터와 비수도권 글로벌 수요를 동시 공략합니다. 인프라 증설에 따른 대규모 엔지니어 수요가 집중됩니다.
-              </p>
+          <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6 card-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-sky-100 text-sky-700">01</span>
+              <i data-lucide="cpu" class="w-5 h-5 text-sky-600"></i>
             </div>
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span class="font-semibold text-amber-400 flex items-center gap-1.5">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                ⚡연계: Module 08 DBO 실무
-              </span>
-              <span class="text-slate-400 group-hover:text-cyan-400 transition-colors">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- Card 2: 아이뉴스24 -->
-          <div class="bg-[#0b1224] border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-cyan-500/10 group">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4 pb-3 border-b border-slate-800/80">
-                <span class="font-bold text-slate-200 text-sm">아이뉴스24</span>
-                <span class="font-mono text-slate-400">2026.09</span>
-              </div>
-              <div class="inline-block px-2.5 py-1 rounded-md bg-cyan-950/80 text-cyan-300 text-xs font-semibold mb-3 border border-cyan-500/30">
-                액체냉각 · 사족보행 로봇
-              </div>
-              <h3 class="text-lg font-bold text-white leading-snug mb-4 group-hover:text-cyan-300 transition-colors">
-                액체냉각과 4족 보행 로봇(스팟) 도입, 자율운영형 AIDC로 진화
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                고집적 GPU 발열을 해소하는 차세대 액체냉각과 로봇 무인 점검, 초고속 InfiniBand 백본망을 결합해 국내 최고 수준의 AI 인프라 기술을 현장에 직접 구현합니다.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span class="font-semibold text-cyan-400 flex items-center gap-1.5">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                ⚡연계: Module 05 & 07 퍼실리티
-              </span>
-              <span class="text-slate-400 group-hover:text-cyan-400 transition-colors">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- Card 3: 현대경제신문 -->
-          <div class="bg-[#0b1224] border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 group">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4 pb-3 border-b border-slate-800/80">
-                <span class="font-bold text-slate-200 text-sm">현대경제신문</span>
-                <span class="font-mono text-slate-400">2026.06</span>
-              </div>
-              <div class="inline-block px-2.5 py-1 rounded-md bg-purple-950/80 text-purple-300 text-xs font-semibold mb-3 border border-purple-500/30">
-                카카오 협력 · AI Safety
-              </div>
-              <h3 class="text-lg font-bold text-white leading-snug mb-4 group-hover:text-cyan-300 transition-colors">
-                카카오, kt cloud와 맞손⋯ '카나나 세이프가드'로 안전한 AI 생태계 구축
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                카카오의 자체 AI 가드레일 기술과 kt cloud 인프라가 결합해 엔터프라이즈 기업들이 믿고 쓸 수 있는 안전하고 신뢰도 높은 클라우드 환경을 선도합니다.
-              </p>
-            </div>
-            <div class="pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs">
-              <span class="font-semibold text-purple-400 flex items-center gap-1.5">
-                <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-                ⚡연계: Module 04 & 06 통합 보안
-              </span>
-              <span class="text-slate-400 group-hover:text-cyan-400 transition-colors">
-                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-              </span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= INDUSTRY TRENDS (산업트렌드) ================= -->
-    <section id="trend" class="py-24 relative bg-[#070d1c] border-t border-slate-800 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-16 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-950/80 border border-blue-500/30 text-blue-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="line-chart" class="w-3.5 h-3.5 text-blue-400"></i>
-            INDUSTRY TREND
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            왜 AI 데이터센터 인프라여야 할까?
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            일반 웹 서비스를 넘어 대규모 연산과 LLM 분산 학습을 뒷받침하는<br class="hidden sm:inline" />
-            차세대 하드웨어·네트워크 엔지니어링 수요가 급증하고 있습니다.
-          </p>
-        </div>
-
-        <!-- 3 Trend Bento Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-animate">
-          
-          <!-- Trend 01 -->
-          <div class="relative bg-[#0a1224] rounded-2xl p-8 border border-slate-800 hover:border-cyan-500/40 transition-all duration-300 hover:-translate-y-1 group">
-            <div class="flex items-center justify-between mb-6">
-              <span class="text-4xl font-extrabold text-cyan-400 font-mono tracking-tight">01</span>
-              <div class="p-3 rounded-xl bg-cyan-950/70 border border-cyan-500/30 text-cyan-400 group-hover:scale-110 transition-transform">
-                <i data-lucide="cpu" class="w-6 h-6"></i>
-              </div>
-            </div>
-            <h3 class="text-xl font-bold text-white mb-4 group-hover:text-cyan-300 transition-colors">
-              폭발하는 GPU 클러스터 수요
-            </h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">폭발하는 GPU 클러스터 수요</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               초거대 AI 모델 학습을 위한 수백 대 이상의 GPU 노드 상호연결 및 가상화(MIG, vGPU) 분할 인프라 구축 역량이 필수가 되었습니다.
             </p>
-            <div class="pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-              <span>핵심 역량: Multi-GPU 슬라이싱 & 클러스터 구축</span>
-            </div>
           </div>
 
-          <!-- Trend 02 -->
-          <div class="relative bg-[#0a1224] rounded-2xl p-8 border border-slate-800 hover:border-blue-500/40 transition-all duration-300 hover:-translate-y-1 group">
-            <div class="flex items-center justify-between mb-6">
-              <span class="text-4xl font-extrabold text-blue-400 font-mono tracking-tight">02</span>
-              <div class="p-3 rounded-xl bg-blue-950/70 border border-blue-500/30 text-blue-400 group-hover:scale-110 transition-transform">
-                <i data-lucide="network" class="w-6 h-6"></i>
-              </div>
+          <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6 card-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-blue-100 text-blue-700">02</span>
+              <i data-lucide="network" class="w-5 h-5 text-blue-600"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-4 group-hover:text-blue-300 transition-colors">
-              초고속 저지연 네트워크 혁신
-            </h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">초고속 저지연 네트워크 혁신</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               전통적인 TCP/IP를 넘어 병목 없는 데이터 전송을 실현하는 InfiniBand, RDMA, RoCE 등 AI 특화 네트워크 전문가의 품귀 현상이 심화되고 있습니다.
             </p>
-            <div class="pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-blue-400 animate-pulse"></span>
-              <span>핵심 역량: InfiniBand QSFP 케이블링 & 저지연 프로토콜</span>
-            </div>
           </div>
 
-          <!-- Trend 03 -->
-          <div class="relative bg-[#0a1224] rounded-2xl p-8 border border-indigo-500/40 transition-all duration-300 hover:-translate-y-1 group">
-            <div class="flex items-center justify-between mb-6">
-              <span class="text-4xl font-extrabold text-indigo-400 font-mono tracking-tight">03</span>
-              <div class="p-3 rounded-xl bg-indigo-950/70 border border-indigo-500/30 text-indigo-400 group-hover:scale-110 transition-transform">
-                <i data-lucide="thermometer-snowflake" class="w-6 h-6"></i>
-              </div>
+          <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6 card-shadow">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold px-2.5 py-1 rounded-md bg-indigo-100 text-indigo-700">03</span>
+              <i data-lucide="thermometer-snowflake" class="w-5 h-5 text-indigo-600"></i>
             </div>
-            <h3 class="text-xl font-bold text-white mb-4 group-hover:text-indigo-300 transition-colors">
-              친환경 DBO & 퍼실리티 제어
-            </h3>
-            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+            <h3 class="text-lg font-extrabold text-slate-900 mb-1.5">친환경 DBO &amp; 퍼실리티 제어</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
               고집적 발열 해소를 위한 액체 냉각, 공조(CFD), 전력(UPS) 효율화(PUE 개선)부터 데이터센터 기획·구축·운영 전반을 다루는 인재를 요구합니다.
             </p>
-            <div class="pt-4 border-t border-slate-800/80 text-xs text-slate-400 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span>
-              <span>핵심 역량: 액체냉각 시스템 & PUE 최적화</span>
+          </div>
+
+        </div>
+
+        <!-- Press Headlines (Click-to-reveal Accordion List) -->
+        <div id="headlines" class="rounded-2xl bg-slate-50/80 border border-slate-200 p-5 sm:p-6 scroll-animate">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 flex items-center gap-2">
+                <i data-lucide="newspaper" class="w-4 h-4 text-sky-600"></i>
+                <span>업계가 주목하는 인프라 대전환, 왜 지금 kt cloud인가?</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-0.5">단순한 서버 관리를 넘어 6조 원 규모의 초대형 AIDC 구축과 첨단 자율운영 기술까지, 여러분이 실무에서 마주할 미래를 언론 보도로 확인하세요.</p>
             </div>
           </div>
 
+          <div class="space-y-3">
+            <!-- News 1 -->
+            <div id="card-news-1" class="hover-scale bg-white rounded-xl border border-slate-200/90 overflow-hidden">
+              <button onclick="toggleItem('news-1')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/70 transition-colors">
+                <div class="flex flex-wrap items-center gap-2 pr-3">
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">한국경제 · 2026.09</span>
+                  <span class="text-sm font-bold text-slate-800">KT, AI 데이터센터에 5년간 6조 투자⋯ 전국 20여 곳 AIDC 구축</span>
+                </div>
+                <i data-lucide="chevron-down" id="icon-news-1" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div id="content-news-1" class="hidden px-4 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
+                <p class="leading-relaxed mb-2">2031년까지 전국에 1GW급 AIDC 인프라를 공급하며 수도권 거점 클러스터와 비수도권 글로벌 수요를 동시 공략합니다. 인프라 증설에 따른 대규모 엔지니어 수요가 집중됩니다.</p>
+                <span class="inline-block text-xs font-bold text-sky-600">⚡ 연계: Module 08 DBO 실무</span>
+              </div>
+            </div>
+
+            <!-- News 2 -->
+            <div id="card-news-2" class="hover-scale bg-white rounded-xl border border-slate-200/90 overflow-hidden">
+              <button onclick="toggleItem('news-2')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/70 transition-colors">
+                <div class="flex flex-wrap items-center gap-2 pr-3">
+                  <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">아이뉴스24 · 2026.09</span>
+                  <span class="text-sm font-bold text-slate-800">액체냉각과 4족 보행 로봇(스팟) 도입, 자율운영형 AIDC로 진화</span>
+                </div>
+                <i data-lucide="chevron-down" id="icon-news-2" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div id="content-news-2" class="hidden px-4 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
+                <p class="leading-relaxed mb-2">고집적 GPU 발열을 해소하는 차세대 액체냉각과 로봇 무인 점검, 초고속 InfiniBand 백본망을 결합해 국내 최고 수준의 AI 인프라 기술을 현장에 직접 구현합니다.</p>
+                <span class="inline-block text-xs font-bold text-sky-600">⚡ 연계: Module 05 &amp; 07 퍼실리티</span>
+              </div>
+            </div>
+
+            <!-- News 3 -->
+            <div id="card-news-3" class="hover-scale bg-white rounded-xl border border-slate-200/90 overflow-hidden">
+              <button onclick="toggleItem('news-3')" class="w-full px-4 py-3.5 flex items-center justify-between text-left hover:bg-slate-50/70 transition-colors">
+                <div class="flex flex-wrap items-center gap-2 pr-3">
+                  <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">현대경제신문 · 2026.06</span>
+                  <span class="text-sm font-bold text-slate-800">카카오, kt cloud와 맞손⋯ '카나나 세이프가드'로 안전한 AI 생태계 구축</span>
+                </div>
+                <i data-lucide="chevron-down" id="icon-news-3" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+              </button>
+              <div id="content-news-3" class="hidden px-4 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
+                <p class="leading-relaxed mb-2">카카오의 자체 AI 가드레일 기술과 kt cloud 인프라가 결합해 엔터프라이즈 기업들이 믿고 쓸 수 있는 안전하고 신뢰도 높은 클라우드 환경을 선도합니다.</p>
+                <span class="inline-block text-xs font-bold text-sky-600">⚡ 연계: Module 04 &amp; 06 통합 보안</span>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
     </section>
 
-    <!-- ================= HANDS-ON VALUE ================= -->
-    <section id="hands-on" class="py-24 relative bg-[#060a14] overflow-hidden scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- ================= CURRICULUM SECTION ================= -->
+    <section id="curriculum" class="py-16 sm:py-20 bg-[#f8fafc] border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
         
-        <!-- Main Hands-on Value Card (Big Titles Only) -->
-        <div class="bg-[#0a1120] border border-slate-800 rounded-3xl p-8 sm:p-12 relative overflow-hidden scroll-animate">
-          <div class="max-w-3xl mx-auto text-center mb-10">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-              HANDS-ON VALUE
-            </div>
-            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-              화면 너머로는 배울 수 없는<br />
-              <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-300 bg-clip-text text-transparent">
-                100% 대면 실습의 압도적 깊이
-              </span>
-            </h2>
-          </div>
-
-          <!-- 3 Value Checks (Titles Only) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-            
-            <div class="flex items-center gap-4 p-6 rounded-2xl bg-[#0f172a]/80 border border-slate-800/90 hover:border-cyan-500/40 transition-all duration-300 group">
-              <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-extrabold text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                ✓
-              </div>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
-                  물리 인프라 직접 체득
-                </h3>
-                <span class="text-xs font-semibold text-cyan-400">
-                  Physical Hardware
-                </span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-4 p-6 rounded-2xl bg-[#0f172a]/80 border border-slate-800/90 hover:border-blue-500/40 transition-all duration-300 group">
-              <div class="w-12 h-12 rounded-xl bg-blue-500/15 border border-blue-500/30 text-blue-400 font-extrabold text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                ✓
-              </div>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-blue-300 transition-colors">
-                  실시간 협업 및 트러블슈팅
-                </h3>
-                <span class="text-xs font-semibold text-blue-400">
-                  Live Troubleshooting
-                </span>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-4 p-6 rounded-2xl bg-[#0f172a]/80 border border-slate-800/90 hover:border-indigo-500/40 transition-all duration-300 group">
-              <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 font-extrabold text-2xl flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                ✓
-              </div>
-              <div>
-                <h3 class="text-lg sm:text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">
-                  현장 즉각 피드백
-                </h3>
-                <span class="text-xs font-semibold text-indigo-400">
-                  Instant Expert Feedback
-                </span>
-              </div>
-            </div>
-
+        <!-- Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 scroll-animate">
+          <div>
+            <span class="text-xs font-extrabold tracking-widest text-sky-600 uppercase">CURRICULUM</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">960시간 10단계 실무 커리큘럼</h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-1">기초 서버·네트워크부터 최신 GPU 클러스터링, DBO 설계 및 316시간 실무 통합 프로젝트까지 단계별로 마스터합니다.</p>
           </div>
         </div>
 
-        <!-- 3 Metric Highlight Box - Placed below HANDS-ON VALUE -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 scroll-animate">
-          
-          <div class="bg-gradient-to-b from-[#0f1c36] to-[#0a1326] border border-cyan-500/40 rounded-2xl p-8 text-center glow-cyan shadow-xl">
-            <div class="text-4xl sm:text-5xl font-extrabold text-cyan-400 mb-2 font-mono">100%</div>
-            <div class="text-lg font-bold text-white">오프라인 대면 실습</div>
-            <div class="text-xs sm:text-sm text-slate-300 mt-2">현장에서 직접 손으로 만지는 인프라 엔지니어링</div>
+        <!-- Hours Ratio Progress Bar -->
+        <div class="hover-scale selectable-card bg-white rounded-2xl p-5 border border-slate-200/90 card-shadow mb-8 scroll-animate">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold mb-2.5">
+            <span class="text-slate-700 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+              100% 대면 집체 훈련 · 총 960시간 (120일, 6개월)
+            </span>
+            <span class="text-sky-600 flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>
+              프로젝트 시간 316시간 (전체 훈련 시간의 32.5% 집중 편성)
+            </span>
           </div>
-
-          <div class="bg-gradient-to-b from-[#0f1c36] to-[#0a1326] border border-blue-500/40 rounded-2xl p-8 text-center glow-blue shadow-xl">
-            <div class="text-4xl sm:text-5xl font-extrabold text-blue-400 mb-2 font-mono">316시간</div>
-            <div class="text-lg font-bold text-white">실무 집중 캡스톤 프로젝트 편성</div>
-            <div class="text-xs sm:text-sm text-slate-300 mt-2">포트폴리오로 증명하는 차세대 AIDC 종합 구축 역량</div>
-          </div>
-
-          <div class="bg-gradient-to-b from-[#0f1c36] to-[#0a1326] border border-indigo-500/40 rounded-2xl p-8 text-center shadow-xl">
-            <div class="text-4xl sm:text-5xl font-extrabold text-indigo-400 mb-2 font-mono">1:1</div>
-            <div class="text-lg font-bold text-white">현장 전담 강사 및 멘토 밀착 케어</div>
-            <div class="text-xs sm:text-sm text-slate-300 mt-2">비전공자도 실무자로 도약하는 완벽 밀착 코칭</div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CURRICULUM ROADMAP (ACCORDION) ================= -->
-    <section id="curriculum" class="py-24 relative bg-[#070d1a] border-t border-slate-800 scroll-mt-20">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Section Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-12 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="book-open" class="w-3.5 h-3.5 text-cyan-400"></i>
-            CURRICULUM ROADMAP
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
-            체계적인 6개월 960시간<br />
-            <span class="text-cyan-400">단계별 실무 커리큘럼</span>
-          </h2>
-          <p class="text-slate-300 text-sm sm:text-base mt-2">
-            각 모듈명을 클릭하시면 상세 학습 내용과 실습 항목을 확인하실 수 있습니다.
-          </p>
-
-          <!-- Expand / Collapse Control Buttons -->
-          <div class="flex items-center justify-center gap-2 mt-6">
-            <button
-              onclick="toggleAllAccordions(true)"
-              class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition-colors border border-slate-700 cursor-pointer"
-            >
-              전체 펼치기
-            </button>
-            <button
-              onclick="toggleAllAccordions(false)"
-              class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-400 transition-colors border border-slate-700 cursor-pointer"
-            >
-              전체 닫기
-            </button>
+          <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden flex">
+            <div class="bg-slate-400 h-full" style="width: 67.5%"></div>
+            <div class="bg-gradient-to-r from-sky-500 to-blue-600 h-full" style="width: 32.5%"></div>
           </div>
         </div>
 
-        <!-- 10 Accordion Modules Container -->
-        <div class="space-y-3.5 scroll-animate" id="curriculum-container">
+        <!-- 10 Modules List (공식 홈페이지 커리큘럼과 동일) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 scroll-animate">
 
           <!-- Module 01 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m01')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 01
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  데이터센터 이해 및 네트워크 기본
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m01" class="w-5 h-5 text-slate-400 transition-transform duration-300 rotate-180"></i>
-            </button>
-            <div id="content-m01" class="px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                안정적인 서비스 제공을 위한 데이터센터 네트워크 구축의 시작
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
-                  <span>일반 데이터센터와 AI 데이터센터의 구조적 비교 분석</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
-                  <span>데이터센터 구축을 위한 네트워크 기본 기술</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
-                  <span>데이터센터 네트워크(EVPN, VxLAN, SDN) 심층 실습</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
-                  <span>AI에 특화된 초고속 네트워크(InfiniBand, RDMA)</span>
-                </li>
-                <li class="flex items-start gap-2.5">
-                  <i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i>
-                  <span>안정적인 데이터센터 운영을 위한 라우팅, 스위칭, QoS 기술</span>
-                </li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 01</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 이해 및 네트워크 기본</h3>
           </div>
 
           <!-- Module 02 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m02')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 02
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  리눅스 서버 시스템 관리 & 자동화
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m02" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m02" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                AI클러스터 구현을 위한 리눅스 기술의 기본 및 자동화 활용
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>서버 하드웨어 종류 파악 및 리눅스 OS 설치·파일시스템 관리</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>사용자 및 그룹 권한 관리</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>리눅스를 활용한 기본 서버 인프라 구축(Web, NFS, DB, DNS)</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>리눅스 기반 서버 성능 분석과 운영 관리 기술</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>리눅스 기반의 서버 자동화 기술(Bash 스크립팅, Ansible)</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 02</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">리눅스 서버 시스템 관리</h3>
           </div>
 
           <!-- Module 03 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m03')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 03
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  가상화 기반 인프라 구축
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m03" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m03" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                서버 자원의 가상화 및 클라우드 서비스 기초 역량 확보
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>서버 가상화 기술(KVM, Proxmox)의 이해 및 실습</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>가상 머신(VM) 프로비저닝 및 자원 할당</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>가상 스위치와 브리지 네트워킹 구성</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>클라우드 IaaS(kt cloud 인프라)와 가상화 기술 비교 분석</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 03</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">AI데이터센터를 위한 스토리지 구축</h3>
           </div>
 
           <!-- Module 04 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m04')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 04
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  데이터센터 보안 기초 & 통합 관제
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m04" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m04" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                서버/네트워크 보안 강화 및 인프라 침해사고 방지 체계
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>방화벽(Firewall, iptables, ufw) 및 침입탐지(IDS/IPS) 기초</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>접근 제어(RBAC, SSH Key 체계) 및 통제 정책 수립</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>로그 분석 도구(ELK Stack)를 통한 이상 징후 실시간 모니터링</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>데이터 암호화 기술 및 HashiCorp Vault 기반 시크릿 관리</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 04</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">가상화/컨테이너 및 쿠버네티스 관리</h3>
           </div>
 
           <!-- Module 05 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m05')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 05
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  데이터센터 퍼실리티(Facility) 이해
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m05" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m05" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                전력, 공조, 방재 등 물리적 데이터센터 시설 구조의 총체적 이해
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>수전 설비, 변압기, 무정전 전원장치(UPS) 및 비상발전기</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>항온항습기(CRAC/CRAH) 및 기류 제어(Cold/Hot Aisle 차폐)</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>고발열 GPU 대응 차세대 액체 냉각(Direct-to-Chip, Immersion Cooling)</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>에너지 효율 지표 PUE(Power Usage Effectiveness) 측정 및 개선 실무</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 05</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 구축 및 GPU 클러스터 가상화를 이용한 오케스트레이션</h3>
           </div>
 
           <!-- Module 06 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m06')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 06
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  스토리지 시스템 구축 & 데이터 파이프라인
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m06" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m06" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                초대용량 AI 데이터 처리 및 고성능 스토리지 클러스터 설계
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>DAS, NAS, SAN 아키텍처 비교 및 엔터프라이즈 환경 구축</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>분산 파일 시스템(Ceph, GlusterFS) 심층 구축 실습</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>NVMe-oF(NVMe over Fabrics)를 활용한 초저지연 I/O 가속</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>데이터 백업, 스냅샷, 재해복구(DR) 자동화 정책 수립</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 06</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 보안</h3>
           </div>
 
           <!-- Module 07 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m07')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 07
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  GPU 서버 인프라 및 가상화
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m07" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m07" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                AI 가속 연산을 위한 NVIDIA GPU 인프라 구축 및 자원 최적화
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>NVIDIA GPU 하드웨어 아키텍처 및 드라이버/CUDA 툴킷 설치</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>GPU 가상화 기술(NVIDIA vGPU, MIG)을 활용한 자원 분할</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>멀티 GPU 클러스터 간 통신 가속(NCCL, GPUDirect RDMA)</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>DCGM(Data Center GPU Manager) 기반 성능 모니터링</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 07</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 퍼실리티 이해</h3>
           </div>
 
           <!-- Module 08 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m08')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 08
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  kt cloud DBO(설계·구축·운영) 실무
-                </span>
-              </div>
-              <i data-lucide="chevron-down" id="icon-m08" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
-            </button>
-            <div id="content-m08" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                국내 최고 클라우드 사업자 kt cloud의 엔터프라이즈 운영 노하우 체득
-              </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>kt cloud DBO 프레임워크 이해 및 단계별 핵심 요구사항</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>인프라 설계(Design): 용량 산정, 고가용성(HA) 구조, 네트워크 토폴로지</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>인프라 구축(Build): 랙 실장, 케이블링, OS/미들웨어 대규모 자동 배포</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>인프라 운영(Operate): SLA 준수, 장애 전파 체계, 정기 점검 자동화</span></li>
-              </ul>
-            </div>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-slate-200/90 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-mono text-xs font-extrabold shrink-0">Module 08</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">데이터센터 설계 및 구축 실무</h3>
           </div>
 
           <!-- Module 09 -->
-          <div class="accordion-item rounded-2xl border border-slate-800 bg-[#0a1224] overflow-hidden transition-all duration-200">
-            <button
-              onclick="toggleAccordion('m09')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-950/80 text-cyan-300 border border-cyan-500/30">
-                  Module 09
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  컨테이너 오케스트레이션(Kubernetes)
-                </span>
+          <div class="hover-scale selectable-card bg-white rounded-2xl border border-sky-200 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-700 font-mono text-xs font-extrabold shrink-0">Module 09</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">kt cloud 데이터센터와 클라우드 서비스 운영 전략</h3>
+          </div>
+
+          <!-- Module 10 -->
+          <div class="hover-scale selectable-card bg-white rounded-2xl border-2 border-sky-500 card-shadow px-5 py-4 sm:px-6 sm:py-5 flex items-center gap-3.5">
+            <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-mono text-xs font-extrabold shrink-0">Module 10 (프로젝트)</span>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">GPU 클러스터 기반 자원 배포 자동화</h3>
+          </div>
+
+        </div>
+
+        <!-- Capstone Output Summary Box -->
+        <div id="capstone" class="mt-8 bg-white rounded-2xl p-6 border border-slate-200/90 card-shadow scroll-mt-20 scroll-animate">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+            <h4 class="text-base font-extrabold text-slate-900">CAPSTONE PROJECT · 전체 과정의 32.5%, 316시간 몰입형 프로젝트</h4>
+            <span class="text-xs font-bold text-sky-600">독보적인 취업 포트폴리오 완성</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4">현업 아키텍처 수준의 프로젝트를 직접 설계하고 구축하여 독보적인 취업 포트폴리오를 만듭니다.</p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <div class="hover-scale selectable-card p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[11px] font-extrabold text-sky-600 font-mono">PROJECT 01</span>
+              <div class="text-sm font-extrabold text-slate-900 mt-1 mb-1">초거대 AI 분산 학습을 위한 InfiniBand GPU 클러스터 구축</div>
+              <div class="text-xs text-slate-500 mb-3">NCCL 및 RoCE/InfiniBand를 결합하여 노드 간 통신 지연을 최소화한 고가용성 AI 클러스터를 배포하고 성능을 벤치마킹합니다.</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">InfiniBand</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">NVIDIA MIG</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Kubernetes</span>
               </div>
-              <i data-lucide="chevron-down" id="icon-m09" class="w-5 h-5 text-slate-400 transition-transform duration-300"></i>
+            </div>
+
+            <div class="hover-scale selectable-card p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[11px] font-extrabold text-blue-600 font-mono">PROJECT 02</span>
+              <div class="text-sm font-extrabold text-slate-900 mt-1 mb-1">Ceph 분산 스토리지 연동 MLOps 데이터 파이프라인 인프라</div>
+              <div class="text-xs text-slate-500 mb-3">대용량 멀티모달 데이터 처리를 위해 S3/Ceph RGW 오브젝트 스토리지를 구성하고 고속 I/O 처리가 가능한 파이프라인을 구축합니다.</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Ceph</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">MinIO</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Docker</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Prometheus</span>
+              </div>
+            </div>
+
+            <div class="hover-scale selectable-card p-4 rounded-xl bg-slate-50 border border-slate-200/70">
+              <span class="text-[11px] font-extrabold text-indigo-600 font-mono">PROJECT 03</span>
+              <div class="text-sm font-extrabold text-slate-900 mt-1 mb-1">PUE 에너지 최적화 및 Vault 보안이 적용된 하이브리드 IDC 설계</div>
+              <div class="text-xs text-slate-500 mb-3">Kepler를 통한 탄소/전력 사용량 실시간 관제 시스템과 HashiCorp Vault 기반 시크릿 보안 체계를 결합한 엔터프라이즈 인프라를 완성합니다.</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Kepler</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Grafana</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">Vault</span>
+                <span class="px-2 py-0.5 rounded bg-white border border-slate-200 text-[11px] font-semibold text-slate-600">kt cloud IaaS</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= BENEFITS & CAREER SUPPORT ================= -->
+    <section id="benefits" class="py-16 sm:py-20 bg-white border-b border-slate-200/80">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        
+        <div class="mb-12 scroll-animate">
+          <span class="text-xs font-extrabold tracking-widest text-sky-600 uppercase">BENEFITS &amp; CAREER SUPPORT</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">학습을 돕는 지원부터 성장을 이끄는 혜택까지</h2>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">훈련생이 온전히 학습과 프로젝트에만 몰입할 수 있도록 아낌없이 지원합니다.</p>
+        </div>
+
+        <!-- 01. 핵심 교육 혜택 -->
+        <div class="mb-12 scroll-animate">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="px-2.5 py-1 rounded-md bg-sky-600 text-white font-mono text-xs font-extrabold">01</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">교육 및 지원 혜택</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
+            
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">오프라인 교육</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">최적의 교육환경 제공</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">다양한 협업 툴을 통한 최적의 교육환경 제공 (100% 오프라인 대면 실습)</p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">프로젝트 비용 지원</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">클라우드 비용 지원</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">팀 프로젝트의 성장을 위해 클라우드 비용을 지원합니다.</p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">생성형 AI 도구 지원</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">AI 학습 도구 지원</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">AI와 함께라면 학습이 더 빠르고 똑똑해집니다.</p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">훈련 교재 제공</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">전문 서적 제공</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">학습 및 지식 성장을 위해 선정된 전문 서적을 제공합니다.</p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">성장 격려금 제공</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">최대 50만원 제공</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">대회 수상 시 성장 격려금으로 최대 50만원 제공됩니다.</p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-5">
+              <span class="text-xs font-bold text-sky-600">훈련 장려금 제공</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">월 최대 400,000원 + α</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">성장과 연계된 장려금으로 월 최대 400,000원의 훈련장려금이 지급됩니다. (국민취업지원제도 1유형 시 60만원 추가 지급)</p>
+            </div>
+
+          </div>
+
+          <!-- Sub-box: 학습 환경 지원 (공식 홈페이지 FACILITY & ENVIRONMENT 반영) -->
+          <div id="hands-on" class="hover-scale selectable-card rounded-2xl bg-sky-50/60 border border-sky-100 p-5">
+            <h4 class="text-xs font-extrabold text-sky-800 uppercase tracking-wider mb-3">몰입을 완성하는 오프라인 교육 환경 · 최첨단 실습 인프라 완비</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">✓ 1인 1좌석</div>
+                <div class="text-xs text-slate-600 mt-0.5">모니터 &amp; 고사양 실습 PC 전원 배정</div>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">✓ 전용망 구축</div>
+                <div class="text-xs text-slate-600 mt-0.5">초고속 전용 네트워크 환경 및 가상 클라우드 인프라</div>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">✓ 스터디 라운지</div>
+                <div class="text-xs text-slate-600 mt-0.5">팀 프로젝트 및 자율 스터디룸 상시 개방</div>
+              </div>
+              <div>
+                <div class="text-sm font-extrabold text-slate-900">✓ 밀착 케어</div>
+                <div class="text-xs text-slate-600 mt-0.5">현장 전담 매니저 상주를 통한 행정/학습 지원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 02. 맞춤형 커리어 지원 -->
+        <div id="career" class="scroll-mt-20 scroll-animate">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white font-mono text-xs font-extrabold">02</span>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">목표를 현실로 만드는 맞춤형 커리어 지원</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            
+            <div class="hover-scale selectable-card rounded-2xl bg-gradient-to-br from-sky-50 to-blue-50 border border-sky-200 p-6">
+              <span class="inline-block px-2 py-0.5 rounded bg-sky-600 text-white text-[11px] font-bold mb-2">채용 연계</span>
+              <h4 class="text-base font-extrabold text-slate-900 mb-1.5">우수 수료생 채용 지원 시 우대</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                탁월한 성과를 인정받은 우수 수료생은 kt cloud 채용 과정에서 우대 혜택을 받아 취업 경쟁력을 높일 수 있습니다.
+              </p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
+              <span class="text-xs font-bold text-sky-600">현직자 멘토링</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">kt cloud 현직자 멘토링</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                현직 전문가와의 1:1 혹은 그룹 멘토링을 통해 실무 경험과 진로 방향에 대한 깊이 있는 인사이트를 얻습니다.
+              </p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
+              <span class="text-xs font-bold text-sky-600">현직자 특강</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">kt cloud 현직자 특강</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                업계 전문가들이 직접 전하는 생생한 현장 사례와 최신 기술 동향을 통해 직무 역량을 배울 수 있습니다.
+              </p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6">
+              <span class="text-xs font-bold text-sky-600">현직자 코드리뷰</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">kt cloud 현직자 코드리뷰</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                현업 개발자에게 코드 품질과 구조에 대한 피드백을 받아 실무 수준의 개발 역량을 빠르게 성장시킬 수 있습니다.
+              </p>
+            </div>
+
+            <div class="hover-scale selectable-card rounded-2xl bg-slate-50 border border-slate-200/80 p-6 sm:col-span-2 lg:col-span-2">
+              <span class="text-xs font-bold text-sky-600">취업 컨설팅</span>
+              <h4 class="text-base font-extrabold text-slate-900 mt-1 mb-1.5">이력서, 포트폴리오 컨설팅</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                체계적인 피드백을 통해 직무에 맞는 이력서와 포트폴리오를 완성도 있게 준비할 수 있습니다.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= QUALIFICATION & FAQ SECTION ================= -->
+    <section id="faq" class="py-16 sm:py-20 bg-[#f8fafc]">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6">
+        
+        <div class="mb-6 scroll-animate">
+          <span class="text-xs font-extrabold tracking-widest text-sky-600 uppercase">FAQ</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">자주 묻는 질문</h2>
+        </div>
+
+        <!-- Key Checkmarks -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mb-8 scroll-animate">
+          <div class="hover-scale selectable-card bg-white rounded-xl p-4 border border-slate-200/90 card-shadow flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-600 font-extrabold text-xs flex items-center justify-center shrink-0">✓</span>
+            <span class="text-sm text-slate-700">①(필수) <strong class="text-slate-900">국민내일배움카드</strong>를 보유하고 있거나 발급 가능한 분</span>
+          </div>
+          <div class="hover-scale selectable-card bg-white rounded-xl p-4 border border-slate-200/90 card-shadow flex items-center gap-3">
+            <span class="w-6 h-6 rounded-full bg-sky-100 text-sky-600 font-extrabold text-xs flex items-center justify-center shrink-0">✓</span>
+            <span class="text-sm text-slate-700">②훈련과정에 적극 참여할 수 있는 <strong class="text-slate-900">높은 학습 의지</strong>를 가진 분</span>
+          </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap items-center gap-2 mb-6 scroll-animate">
+          <button onclick="filterFaq('all')" id="tab-faq-all" class="faq-tab px-4 py-2 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+            전체 보기
+          </button>
+          <button onclick="filterFaq('recruit')" id="tab-faq-recruit" class="faq-tab px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold transition-colors">
+            모집 및 선발
+          </button>
+          <button onclick="filterFaq('training')" id="tab-faq-training" class="faq-tab px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold transition-colors">
+            훈련 및 수강
+          </button>
+          <button onclick="filterFaq('card')" id="tab-faq-card" class="faq-tab px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-bold transition-colors">
+            국민내일배움카드
+          </button>
+        </div>
+
+        <!-- Clickable FAQ Accordions (공식 홈페이지 FAQ 전체 원문 동일) -->
+        <div class="space-y-3.5 mb-12 scroll-animate">
+
+          <!-- [모집 및 선발] 1 -->
+          <div id="card-faq-1" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-1')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">지원 대상은 어떻게 되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-1" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
             </button>
-            <div id="content-m09" class="hidden px-6 pb-6 pt-2 border-t border-slate-800/80">
-              <div class="text-sm text-cyan-400 font-medium mb-3">
-                클라우드 네이티브 환경의 핵심, 쿠버네티스 기반 워크로드 관리
+            <div id="content-faq-1" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+              <p>①(필수) 국민내일배움카드를 보유하고 있거나 발급 가능한 분</p>
+              <p>②훈련과정에 적극 참여할 수 있는 높은 학습 의지를 가진 분</p>
+              <p>①, ②에 모두 해당되면 누구든지 신청 가능합니다.</p>
+              <p class="text-slate-500 pt-1">고용노동부 1350, 고용24에서 카드 발급 자격 확인 가능</p>
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 2 -->
+          <div id="card-faq-2" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-2')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">교육 일정은 어떻게 되나요?</h3>
               </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>Docker 컨테이너 빌드, 최적화 및 레지스트리 운영</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>Kubernetes 클러스터 아키텍처 및 직접 구축 실습</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>NVIDIA GPU Operator 연동 및 AI 워크로드 스케줄링</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>Prometheus & Grafana를 활용한 풀스택 모니터링 대시보드</span></li>
+              <i data-lucide="chevron-down" id="icon-faq-2" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-2" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1">
+              <p class="font-bold text-slate-800">[교육 과정 개요]</p>
+              <p>교육 일정 : 26.12.29 ~ 27.06.30</p>
+              <p>교육 시간 : 평일 09:30 ~ 18:30 (1일 8시간)</p>
+              <p>교육 방식 : 100% 오프라인 강의</p>
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 3 -->
+          <div id="card-faq-3" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-3')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">지원 프로세스가 어떻게 진행되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-3" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-3" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1">
+              <p>1. 현재 페이지에서 지원서를 작성합니다.</p>
+              <p>2. 고용24 사이트에 접속하여 본 교육 과정을 신청합니다.</p>
+              <p>3. 제출한 지원서를 기반으로 서면 심사 및 선발 과정이 진행됩니다.</p>
+              <p>4. 합격 결과 안내 및 교육 과정 준비사항이 안내됩니다.</p>
+              <p class="text-sky-700 font-semibold pt-1">※ 고용24 미신청 시 해당 과정을 수강하실 수 없습니다.</p>
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 4 -->
+          <div id="card-faq-4" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-4')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">지원 접수 확인은 어떻게 하나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-4" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-4" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              지원서가 제출되면, 지원서에 작성한 휴대폰으로 지원관련 안내 연락 또는 문자를 드립니다.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 5 -->
+          <div id="card-faq-5" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-5')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">지원서 수정이 가능한가요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-5" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-5" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              제출한 지원서는 수정이 불가합니다. 제출 전 오기입 된 내용은 없는지 확인 후 제출 바랍니다.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 6 -->
+          <div id="card-faq-6" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-6')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">고용24 수강 신청 확인은 어떻게 하나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-6" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-6" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+              <p class="font-semibold text-slate-800">고용24 로그인 → 나의 정보 → 나의 훈련 → 온라인 수강 신청 이력</p>
+              <p>위 경로를 통해 수강 신청 현황을 확인할 수 있습니다.<br />모집 마감일 전까지 동일 페이지에서 수강 신청 취소도 가능합니다.</p>
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 7 -->
+          <div id="card-faq-7" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-7')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">선발 기준이 있나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-7" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-7" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              자기학습태도와 문제해결능력 갖추고 함께 성장할 수 있는 자질을 가진 인력기준으로 선발합니다.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 8 -->
+          <div id="card-faq-8" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-8')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">면접은 어떻게 진행되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-8" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-8" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              zoom을 통해 비대면 다대다 면접으로 진행됩니다. 지원서 내용을 바탕으로 면접이 진행되오니 성실하게 지원서를 작성해주세요.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 9 -->
+          <div id="card-faq-9" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-9')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">고등학생, 비전공자, 대학생, 재직자, 해외거주자도 훈련 신청이 가능한가요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-9" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-9" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-3">
+              <div>
+                <p class="font-bold text-slate-800">[고등학교 졸업자/비전공자]</p>
+                <p>Q. 고등학교 졸업자 혹은 비전공자도 신청할 수 있나요?</p>
+                <p>A. 네, 가능합니다. K-디지털 트레이닝 과정의 경우 학력·전공과 무관하게 국민내일배움카드를 발급 받을 수 있습니다. 높은 학습 의지를 가지신 분이라면 누구나 신청할 수 있습니다.</p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">[대학교 재학생]</p>
+                <p>Q. 현재 대학교 재학 중입니다. 학교와 병행이 가능한가요? 취업계처럼 학점 인정이 가능한가요?</p>
+                <p>A. 졸업까지 남은 수업연한이 2년 이내이며, 훈련 전체 일정에 지장 없이 실시간으로 참여가 가능한 경우 신청이 가능합니다. 취업계 등의 학점 인정은 불가능하니 주의해주세요.</p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">[재직자]</p>
+                <p>Q. 재직자도 신청이 가능한가요?</p>
+                <p>A. 국민내일배움카드 발급이 가능하고 훈련 기간 동안 과정에 온전히 참여하실 수 있다면 신청이 가능합니다.<br /><span class="text-slate-500">*상세 운영 시간은 과정별 상세 페이지를 참고해주세요.</span></p>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">[해외 거주자, 체류자]</p>
+                <p>Q. 현재 해외에서 거주하고 있습니다. 수강이 가능한가요?</p>
+                <p>A. 아쉽지만, 수강이 불가합니다. 해외체류‧여행·근로·운전·보행 등 훈련에 성실히 참여하기 어려운 환경에서 참여하는 경우 출결이 불인정될 수 있습니다. 따라서 과정 참석에 제한이 있습니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 10 -->
+          <div id="card-faq-10" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-10')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">K-디지털 트레이닝 과정 중복 지원이 가능한가요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-10" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-10" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              중복 지원은 가능하지만, 중복 수강은 불가합니다.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 11 -->
+          <div id="card-faq-11" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-11')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">K-디지털 트레이닝 과정을 이전에 수강했는데 다시 신청 가능한가요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-11" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-11" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              K-디지털 트레이닝은 국민내일배움카드당 1회만 무료로 수강 가능합니다. 재참여 시 자비부담금이 발생할 수 있으니 관할 고용센터에서 비용 발생 여부를 확인 후 신청해주세요.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 12 -->
+          <div id="card-faq-12" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-12')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">국민취업지원제도와 병행할 수 있나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-12" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-12" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              네, 병행 가능합니다. 단, 지원 전 반드시 담당자에게 알린 후 담당자를 통해 고용24 수강신청을 진행해야 합니다.
+            </div>
+          </div>
+
+          <!-- [모집 및 선발] 13 -->
+          <div id="card-faq-13" data-category="recruit" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-13')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 text-[11px] font-bold">모집 및 선발</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">다음 기수는 언제 모집하나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-13" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-13" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              아직 일정이 확정되지 않았습니다. 모집 기간 종료 후 카카오톡 문의를 해주시면 개별 안내드립니다.
+            </div>
+          </div>
+
+          <!-- [훈련 및 수강] 14 -->
+          <div id="card-faq-14" data-category="training" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-14')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">훈련 및 수강</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">훈련은 어떤 형태로 진행되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-14" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-14" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              평일 09:30 ~ 18:30 오프라인 강의입니다.
+            </div>
+          </div>
+
+          <!-- [훈련 및 수강] 15 -->
+          <div id="card-faq-15" data-category="training" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-15')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">훈련 및 수강</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">커리큘럼은 어떻게 되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-15" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-15" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              모집 페이지의 상세 커리큘럼에서 확인 가능합니다.
+            </div>
+          </div>
+
+          <!-- [훈련 및 수강] 16 -->
+          <div id="card-faq-16" data-category="training" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-16')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">훈련 및 수강</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">수업 출결은 어떻게 진행되나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-16" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-16" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              입/퇴실 시 고용24 출결관리 앱을 통한 QR 출석으로 진행됩니다.
+            </div>
+          </div>
+
+          <!-- [훈련 및 수강] 17 -->
+          <div id="card-faq-17" data-category="training" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-17')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">훈련 및 수강</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">중도에 포기하면 불이익이 있나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-17" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-17" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              중도하차 시 국비 위약금은 발생되지 않습니다. 다만 K-디지털 트레이닝 1회 참여로 간주되어, 추후 교육 참여시 자비부담금이 발생합니다.
+            </div>
+          </div>
+
+          <!-- [훈련 및 수강] 18 -->
+          <div id="card-faq-18" data-category="training" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-18')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[11px] font-bold">훈련 및 수강</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">K-디지털 트레이닝 과정도 훈련 장려금을 받을 수 있나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-18" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-18" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              네. 지급대상자에게 단위 기간(1개월) 출석률 80% 이상 시 기존 훈련장려금 + 특별훈련수당이 합산 지급됩니다. (월 최대 300,000원, 정책에 따라 변동 가능)
+            </div>
+          </div>
+
+          <!-- [국민내일배움카드] 19 -->
+          <div id="card-faq-19" data-category="card" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-19')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">국민내일배움카드</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">국민내일배움카드 발급 조건이 있나요?</h3>
+              </div>
+              <i data-lucide="chevron-down" id="icon-faq-19" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-19" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-2">
+              <p>아래에 해당되는 경우 발급 받을 수 없습니다. (자세한 문의: 고용노동부 1350)</p>
+              <ul class="list-disc pl-5 space-y-1">
+                <li>공무원, 사립학교 교직원</li>
+                <li>최근 3개월 평균 월 소득 300만원 이상 대기업 근로자(만 45세 미만)</li>
+                <li>연 매출 1.5억 원 이상의 자영업자</li>
+                <li>부동산 공급가액 4,800만원 이상 &amp; 사업기간 1년 미만 임대 사업자</li>
+                <li>특수 형태 근로자</li>
+                <li>재학생의 경우 졸업연한이 2년 남은 재학생부터 졸업예정자까지 지원 가능하나, 주 5일 수업으로 수강이 어려울 수 있습니다.</li>
               </ul>
             </div>
           </div>
 
-          <!-- Module 10 (Capstone) -->
-          <div class="accordion-item rounded-2xl border border-cyan-500/50 bg-[#0c1830] overflow-hidden transition-all duration-200 glow-cyan">
-            <button
-              onclick="toggleAccordion('m10')"
-              class="w-full px-6 py-5 flex items-center justify-between text-left hover:bg-slate-800/40 transition-colors cursor-pointer"
-            >
-              <div class="flex items-center gap-4">
-                <span class="px-3 py-1 rounded-md text-xs font-bold font-mono bg-cyan-400 text-black">
-                  Module 10 (통합 캡스톤)
-                </span>
-                <span class="text-base sm:text-lg font-bold text-white">
-                  GPU 클러스터 기반 자원 배포 자동화 프로젝트
-                </span>
+          <!-- [국민내일배움카드] 20 -->
+          <div id="card-faq-20" data-category="card" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-20')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">국민내일배움카드</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">국민내일배움카드만 있으면 전액 무료인가요?</h3>
               </div>
-              <i data-lucide="chevron-down" id="icon-m10" class="w-5 h-5 text-cyan-300 transition-transform duration-300"></i>
+              <i data-lucide="chevron-down" id="icon-faq-20" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
             </button>
-            <div id="content-m10" class="hidden px-6 pb-6 pt-2 border-t border-cyan-500/30">
-              <div class="text-sm text-cyan-300 font-medium mb-3">
-                전체 훈련 시간의 32.5%를 투입하여 완성하는 실무 수준의 AI 인프라 프로젝트
+            <div id="content-faq-20" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              AI캠퍼스 관련 사업은 전액 무료입니다
+            </div>
+          </div>
+
+          <!-- [국민내일배움카드] 21 -->
+          <div id="card-faq-21" data-category="card" class="faq-item hover-scale bg-white rounded-2xl border border-slate-200/90 card-shadow overflow-hidden">
+            <button onclick="toggleItem('faq-21')" class="w-full px-5 py-4 flex items-center justify-between text-left hover:bg-slate-50 transition-colors">
+              <div class="flex flex-wrap items-center gap-2 pr-3">
+                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-bold">국민내일배움카드</span>
+                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">국민내일배움카드 잔액과 상관없이 신청이 가능한가요?</h3>
               </div>
-              <ul class="space-y-2 text-sm text-slate-300">
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>실제 기업 환경 수준의 고가용성 AI GPU 클러스터 및 네트워크 설계</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>스토리지 클러스터 및 컨테이너 오케스트레이션 자원 배포 자동화</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>부하 테스트, 장애 복구(Failover) 시나리오 검증 및 Kepler 기반 에너지 효율 분석</span></li>
-                <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-cyan-400 mt-0.5 shrink-0"></i><span>kt cloud 현직 엔지니어의 피드백을 반영한 최종 포트폴리오 완성 및 발표</span></li>
-              </ul>
+              <i data-lucide="chevron-down" id="icon-faq-21" class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div id="content-faq-21" class="hidden px-5 pb-4 pt-2 border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              기존 k-디지털트레이닝 수강 내역이 없으시면 신청가능합니다.<br />
+              단, 자비부담금이 지원 유형에 따라 달라질수 있기에 관련 노동부에 확인이 필요합니다.
             </div>
           </div>
 
         </div>
 
-      </div>
-    </section>
-
-    <!-- ================= CAPSTONE PROJECTS ================= -->
-    <section id="capstone" class="py-24 relative bg-[#060a14] border-t border-slate-800 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-16 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="layers" class="w-3.5 h-3.5 text-cyan-400"></i>
-            CAPSTONE PROJECT
+        <!-- Bottom CTA Card -->
+        <div class="hover-scale rounded-2xl bg-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-xl scroll-animate">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-sky-500/20 text-sky-300 text-xs font-bold mb-2">
+              26년 12월 29일 ~ 27년 06월 30일 · 100% 오프라인
+            </span>
+            <h3 class="text-lg sm:text-xl font-black">kt cloud 채용 우대 혜택과 함께 엔지니어로서의 커리어를 시작하세요</h3>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              자비부담금 0원 (17,424,000원 정부지원) · 매월 40만원 + α 훈련장려금 · 우수 수료생 채용 지원 시 우대
+            </p>
           </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            전체 과정의 32.5%, <span class="text-cyan-400">316시간 몰입형 프로젝트</span>
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            현업 아키텍처 수준의 프로젝트를 직접 설계하고 구축하여 독보적인 취업 포트폴리오를 만듭니다.
-          </p>
-        </div>
-
-        <!-- 3 Projects Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 scroll-animate">
-          
-          <div class="bg-[#0b132b]/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
-                <span class="font-bold text-cyan-400 font-mono tracking-wider">PROJECT 01</span>
-                <i data-lucide="cpu" class="w-5 h-5 text-cyan-400"></i>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-3 leading-snug">
-                초거대 AI 분산 학습을 위한 InfiniBand GPU 클러스터 구축
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                NCCL 및 RoCE/InfiniBand를 결합하여 노드 간 통신 지연을 최소화한 고가용성 AI 클러스터를 배포하고 성능을 벤치마킹합니다.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800">
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">InfiniBand</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">NVIDIA MIG</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Kubernetes</span>
-            </div>
-          </div>
-
-          <div class="bg-[#0b132b]/90 border border-slate-800 hover:border-blue-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
-                <span class="font-bold text-blue-400 font-mono tracking-wider">PROJECT 02</span>
-                <i data-lucide="database" class="w-5 h-5 text-blue-400"></i>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-3 leading-snug">
-                Ceph 분산 스토리지 연동 MLOps 데이터 파이프라인 인프라
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                대용량 멀티모달 데이터 처리를 위해 S3/Ceph RGW 오브젝트 스토리지를 구성하고 고속 I/O 처리가 가능한 파이프라인을 구축합니다.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800">
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Ceph</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">MinIO</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Docker</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Prometheus</span>
-            </div>
-          </div>
-
-          <div class="bg-[#0b132b]/90 border border-slate-800 hover:border-purple-500/50 rounded-2xl p-7 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1">
-            <div>
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
-                <span class="font-bold text-purple-400 font-mono tracking-wider">PROJECT 03</span>
-                <i data-lucide="shield-check" class="w-5 h-5 text-purple-400"></i>
-              </div>
-              <h3 class="text-lg font-bold text-white mb-3 leading-snug">
-                PUE 에너지 최적화 및 Vault 보안이 적용된 하이브리드 IDC 설계
-              </h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                Kepler를 통한 탄소/전력 사용량 실시간 관제 시스템과 HashiCorp Vault 기반 시크릿 보안 체계를 결합한 엔터프라이즈 인프라를 완성합니다.
-              </p>
-            </div>
-            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-800">
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Kepler</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Grafana</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">Vault</span>
-              <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 text-xs font-medium">kt cloud IaaS</span>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= CAREER SUPPORT (취업지원) ================= -->
-    <section id="career" class="py-24 relative bg-[#070d1c] border-t border-slate-800 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-16 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="briefcase" class="w-3.5 h-3.5 text-cyan-400"></i>
-            CAREER SUPPORT
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            목표를 현실로 만드는<br class="hidden sm:inline" />
-            <span class="text-cyan-400">맞춤형 커리어 지원</span>
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            kt cloud 현직자와 함께 실무 역량을 검증받고 확실한 취업 경쟁력을 확보합니다.
-          </p>
-        </div>
-
-        <!-- 5 Career Supports Grid -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 scroll-animate">
-          
-          <div class="bg-[#0a1224] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="users" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">kt cloud 현직자 멘토링</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">현직 전문가와의 1:1 혹은 그룹 멘토링을 통해 실무 경험과 진로 방향에 대한 깊이 있는 인사이트를 얻습니다.</p>
-          </div>
-
-          <div class="bg-[#0a1224] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="presentation" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">kt cloud 현직자 특강</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">업계 전문가들이 직접 전하는 생생한 현장 사례와 최신 기술 동향을 통해 직무 역량을 배울 수 있습니다.</p>
-          </div>
-
-          <div class="bg-[#0a1224] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="code-2" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">kt cloud 현직자 코드리뷰</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">현업 개발자에게 코드 품질과 구조에 대한 피드백을 받아 실무 수준의 개발 역량을 빠르게 성장시킬 수 있습니다.</p>
-          </div>
-
-          <div class="bg-gradient-to-br from-[#0c1e3a] to-[#0a1224] border border-cyan-500/50 rounded-2xl p-7 transition-all glow-cyan md:col-span-2 lg:col-span-1">
-            <div class="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center mb-5">
-              <i data-lucide="award" class="w-6 h-6"></i>
-            </div>
-            <div class="inline-block px-2.5 py-0.5 rounded text-[11px] font-bold bg-cyan-400 text-black mb-2">핵심 혜택</div>
-            <h3 class="text-lg font-bold text-white mb-2">우수 수료생 채용 지원 시 우대</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">탁월한 성과를 인정받은 우수 수료생은 kt cloud 채용 과정에서 우대 혜택을 받아 취업 경쟁력을 높일 수 있습니다.</p>
-          </div>
-
-          <div class="bg-[#0a1224] border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all md:col-span-2 lg:col-span-2">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="file-text" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">이력서, 포트폴리오 컨설팅</h3>
-            <p class="text-sm text-slate-300 leading-relaxed">체계적인 피드백을 통해 직무에 맞는 이력서와 포트폴리오를 완성도 있게 준비할 수 있습니다.</p>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= BENEFITS (수강혜택) ================= -->
-    <section id="benefits" class="py-24 relative bg-[#060a14] border-t border-slate-800 scroll-mt-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <!-- Header (Centered) -->
-        <div class="max-w-3xl mx-auto text-center mb-16 scroll-animate">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-cyan-950/80 border border-cyan-500/30 text-cyan-400 text-xs font-bold tracking-widest uppercase mb-4">
-            <i data-lucide="gift" class="w-3.5 h-3.5 text-cyan-400"></i>
-            BENEFITS
-          </div>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight mb-4">
-            학습을 돕는 지원부터<br class="hidden sm:inline" />
-            <span class="text-cyan-400">성장을 이끄는 혜택까지</span>
-          </h2>
-          <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
-            훈련생이 온전히 학습과 프로젝트에만 몰입할 수 있도록 아낌없이 지원합니다.
-          </p>
-        </div>
-
-        <!-- 6 Benefits Grid -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 scroll-animate">
-          
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="monitor" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">오프라인 교육</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">다양한 협업 툴을 통한&#10;최적의 교육환경 제공</p>
-          </div>
-
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="cloud" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">프로젝트 비용 지원</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">팀 프로젝트의 성장을 위해&#10;클라우드 비용을 지원합니다.</p>
-          </div>
-
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="bot" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">생성형 AI 도구 지원</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">AI와 함께라면&#10;학습이 더 빠르고 똑똑해집니다.</p>
-          </div>
-
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="book-marked" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">훈련 교재 제공</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">학습 및 지식 성장을 위해 선정된&#10;전문 서적을 제공합니다.</p>
-          </div>
-
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all">
-            <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-5">
-              <i data-lucide="trophy" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">성장 격려금 제공</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">대회 수상 시 성장 격려금으로&#10;최대 50만원 제공됩니다.</p>
-          </div>
-
-          <div class="bg-[#0b132b]/80 border border-slate-800 hover:border-cyan-500/40 rounded-2xl p-7 transition-all glow-cyan">
-            <div class="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-400/30 text-cyan-300 flex items-center justify-center mb-5">
-              <i data-lucide="coins" class="w-6 h-6"></i>
-            </div>
-            <h3 class="text-lg font-bold text-white mb-2">훈련 장려금 제공</h3>
-            <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">성장과 연계된 장려금으로 월 최대 300,000원의&#10;훈련장려금이 지급됩니다.</p>
-          </div>
-
+          <a
+            href="https://naver.me/5HyBaBLa"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover-scale w-full sm:w-auto text-center px-6 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm transition-colors shrink-0"
+          >
+            교육신청하기 ↗
+          </a>
         </div>
 
       </div>
@@ -1165,137 +1031,88 @@
   </main>
 
   <!-- ================= FOOTER ================= -->
-  <footer class="bg-[#03060c] border-t border-slate-800/80 pt-16 pb-28 sm:pb-24">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Top Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80 text-xs text-slate-400">
-        
-        <!-- Col 1: Brand & Desc -->
-        <div class="md:col-span-2 space-y-4">
-          <div class="text-lg font-black tracking-tight text-white flex items-center whitespace-nowrap">
-            kt&nbsp;cloud&nbsp;<span class="text-cyan-400">AI&nbsp;CAMPUS</span>
-          </div>
-          <p class="text-slate-300 text-xs leading-relaxed max-w-sm">
-            AI 데이터센터 인프라 엔지니어 양성과정은 실무 중심의 하드웨어, 초고속 네트워크, GPU 가상화 및 DBO 노하우를 갖춘 차세대 핵심 엔지니어를 양성합니다.
-          </p>
-          <div class="pt-2">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded bg-slate-800 text-slate-300 text-[11px] font-semibold border border-slate-700">
-              고용노동부 K-Digital Training 공인 과정
-            </span>
-          </div>
-        </div>
-
-        <!-- Col 2: Navigation Links -->
-        <div class="space-y-3">
-          <div class="text-white font-bold text-xs uppercase tracking-wider">
-            과정 메뉴
-          </div>
-          <ul class="space-y-2">
-            <li><a href="#overview" class="hover:text-cyan-400 transition-colors">과정개요</a></li>
-            <li><a href="#headlines" class="hover:text-cyan-400 transition-colors">언론보도</a></li>
-            <li><a href="#trend" class="hover:text-cyan-400 transition-colors">산업트렌드</a></li>
-            <li><a href="#curriculum" class="hover:text-cyan-400 transition-colors">커리큘럼 로드맵</a></li>
-            <li><a href="#capstone" class="hover:text-cyan-400 transition-colors">캡스톤 프로젝트</a></li>
-            <li><a href="#career" class="hover:text-cyan-400 transition-colors">취업지원 프로그램</a></li>
-            <li><a href="#benefits" class="hover:text-cyan-400 transition-colors">수강생 지원혜택</a></li>
-          </ul>
-        </div>
-
-        <!-- Col 3: Management Info -->
-        <div class="space-y-3">
-          <div class="text-white font-bold text-xs uppercase tracking-wider">
-            운영 관리
-          </div>
-          <div class="space-y-2 text-slate-300">
-            <p class="font-semibold text-slate-200">홈페이지 운영/관리자: 이우빈</p>
-            <p class="text-slate-400 text-[11px] leading-relaxed">
-              본 과정은 고용노동부 직업능력개발훈련 규정에 따라 운영되며 공인 교육기관 및 전담 멘토진이 함께합니다.
-            </p>
-          </div>
-        </div>
-
+  <footer class="bg-white border-t border-slate-200 py-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <div class="font-black text-slate-900 text-sm mb-1">kt cloud AI Campus | K-Digital Training AI 데이터센터 인프라 엔지니어 양성과정</div>
+        <p>홈페이지 운영/관리자: 이우빈 · 교육장 주소: 서울시 서초구 강남대로 365, 대우 도씨에빛Ⅰ 2층 (강남역 5번출구 바로앞)</p>
       </div>
-
+      <div class="text-slate-400">
+        © kt cloud AI CAMPUS. All rights reserved.
+      </div>
     </div>
   </footer>
 
-  <!-- ================= STICKY BOTTOM BAR ================= -->
-  <aside class="fixed bottom-0 left-0 right-0 z-40 bg-[#060a14]/95 backdrop-blur-md border-t border-slate-800 py-3.5 px-4 shadow-2xl">
-    <div class="max-w-7xl mx-auto flex flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2 sm:gap-3 text-xs sm:text-sm">
-        <span class="inline-flex items-center justify-center w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
-        <span class="font-bold text-white tracking-tight">
-          kt cloud AI CAMPUS <strong class="text-cyan-400 font-extrabold ml-1">자비부담금 0원</strong>
-        </span>
-      </div>
-
-      <a
-        href="https://naver.me/5HyBaBLa"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="inline-flex items-center justify-center gap-1.5 px-5 sm:px-7 py-2.5 rounded-lg bg-gradient-to-r from-cyan-400 to-blue-500 hover:from-cyan-300 hover:to-blue-400 text-black font-extrabold text-xs sm:text-sm transition-all shadow-md shadow-cyan-400/25 shrink-0"
-      >
-        <span>지금 지원하기</span>
-        <i data-lucide="chevron-right" class="w-4 h-4 text-black"></i>
-      </a>
-    </div>
-  </aside>
-
   <!-- ================= SCRIPTS ================= -->
   <script>
-    // Initialize Lucide icons
     lucide.createIcons();
 
-    // Accordion functionality for Curriculum
-    function toggleAccordion(id) {
+    // FAQ 카테고리 필터링
+    function filterFaq(category) {
+      const tabs = document.querySelectorAll('.faq-tab');
+      tabs.forEach(tab => {
+        tab.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+        tab.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+      });
+
+      const activeTab = document.getElementById('tab-faq-' + category);
+      if (activeTab) {
+        activeTab.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        activeTab.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+      }
+
+      const items = document.querySelectorAll('.faq-item');
+      items.forEach(item => {
+        if (category === 'all' || item.getAttribute('data-category') === category) {
+          item.classList.remove('hidden');
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+    }
+
+    // 아코디언 열기/닫기 및 클릭 시 확대 상태 유지
+    function toggleItem(id) {
       const content = document.getElementById('content-' + id);
       const icon = document.getElementById('icon-' + id);
+      const card = document.getElementById('card-' + id);
       if (!content || !icon) return;
 
       const isHidden = content.classList.contains('hidden');
       if (isHidden) {
         content.classList.remove('hidden');
         icon.classList.add('rotate-180');
+        if (card) card.classList.add('active-scale');
       } else {
         content.classList.add('hidden');
         icon.classList.remove('rotate-180');
+        if (card) card.classList.remove('active-scale');
       }
     }
 
-    function toggleAllAccordions(open) {
-      const ids = ['m01', 'm02', 'm03', 'm04', 'm05', 'm06', 'm07', 'm08', 'm09', 'm10'];
-      ids.forEach(id => {
-        const content = document.getElementById('content-' + id);
-        const icon = document.getElementById('icon-' + id);
-        if (!content || !icon) return;
-        if (open) {
-          content.classList.remove('hidden');
-          icon.classList.add('rotate-180');
-        } else {
-          content.classList.add('hidden');
-          icon.classList.remove('rotate-180');
-        }
-      });
-    }
-
-    // Scroll-triggered Reversible Animation on both scroll down and scroll up
     document.addEventListener('DOMContentLoaded', () => {
+      // 1. 스크롤 올리고 내릴 때마다 작동하는 양방향 IntersectionObserver 애니메이션
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('animated');
           } else {
-            // Reversible animation: disappears when scrolling away
             entry.target.classList.remove('animated');
           }
         });
       }, {
         threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px'
+        rootMargin: '0px 0px -30px 0px'
       });
 
       document.querySelectorAll('.scroll-animate').forEach(el => observer.observe(el));
+
+      // 2. 일반 카드 클릭 시에도 살짝 커지는 토글 효과 적용
+      document.querySelectorAll('.selectable-card').forEach(card => {
+        card.addEventListener('click', () => {
+          card.classList.toggle('active-scale');
+        });
+      });
     });
   </script>
 </body>
